@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SoloSafe Trip Dashboard</title>
+
+
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+ 
+  <header class="app-header">
+    <img src="logo.png" alt="SoloSafe Logo" class="logo" />
+    <h1>Welcome back, SoloSafe Trip 👋</h1>
+    <p class="subtitle">Manage your trips and stay connected with loved ones.</p>
+  </header>
+
+ 
+  <section class="create-trip">
+    <button class="primary-btn create-btn">
+      + Create Your First Trip
+    </button>
+    <button class="primary-btn" id="addContactBtnHeader">
+      + Add Contact
+    </button>
+  </section>
+
+ 
+  <section class="stats">
+
+   
+    <div class="card">
+      <i class="card-icon fa-solid fa-route"></i>
+      <h2 id="activeTrip">0</h2>
+      <p>Active Trip</p>
+    </div>
+
+   
+    <div class="card">
+      <i class="card-icon fa-solid fa-user-group"></i>
+      <h2>0</h2>
+      <p>Saved Contact</p>
+    </div>
+
+  
+    <div class="card status">
+      <i class="card-icon fa-solid fa-shield-halved"></i>
+      <span class="status-dot"></span>
+      <h3>No Trip</h3>
+      <p>Current Status</p>
+    </div>
+
+  </section>
+
+
+  <section class="tips">
+    <h2>Safety Tips</h2>
+    <div class="tips-grid">
+      <div class="tip-card">✔ Set regular check-in schedules</div>
+      <div class="tip-card">✔ Share travel plans with trusted contacts</div>
+      <div class="tip-card">✔ Use SOS in emergencies</div>
+    </div>
+  </section>
+
+
+  <div class="modal" id="tripModal">
+    <div class="modal-content">
+      <h2>Create Your First Trip</h2>
+      <form id="tripForm">
+        <label>
+          Trip Name
+          <input type="text" id="tripName" required />
+        </label>
+
+        <label>
+          Destination
+          <input type="text" id="destination" required />
+        </label>
+
+        <label>
+          Start Date
+          <input type="date" id="startDate" required />
+        </label>
+
+        <div class="modal-actions">
+          <button type="button" class="secondary-btn" id="closeModal">
+            Cancel
+          </button>
+          <button type="submit" class="primary-btn">
+            Create Trip
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+ 
+  <div class="modal" id="contactModal">
+    <div class="modal-content">
+      <h2>Add a New Contact</h2>
+      <form id="contactForm">
+        <label>
+          Contact Name
+          <input type="text" id="contactName" required />
+        </label>
+         <label>
+          Contact Number
+          <input type="text" id="contactNumber" required />
+        </label>
+        <label>
+          Contact Address
+          <input type="text" id="contactAddress" required />
+        </label>
+
+        <div class="modal-actions">
+          <button type="button" class="secondary-btn" id="closeContactModal">
+            Cancel
+          </button>
+          <button type="submit" class="primary-btn">
+            Add Contact
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+ 
+  <div id="tripList" style="margin-top:20px;"></div>
+
+  
+  <section class="contacts">
+    <h2>Saved Contacts</h2>
+    <div id="contactList" class="contact-list"></div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
